@@ -1,0 +1,47 @@
+Punto importante:
+- Referencia de otros Js.
+    Es el caso de TaskForm, es usado en Home, lo que muestra su contenido en Home sin estar complamente ahi
+        ** Puede ser util para ir de una pagina a otra, similar a pages pero es distinto
+
+- TaskList: Se encarga da la animacion de carga y enlistado de objetos
+- TaskContext: Contiene la logica del formulario
+- TaskForm: contiene las variables y el formulario
+- TaskCard: Contiene los botones de eliminar y editar, solamente el llamado
+
+Errores:
+
+* Un problema get o put que violaba los parametros de supabase
+- La solucion fue agregar una regla con una condicion para los autenticados
+
+* Redacion por codigos antiguos
+- Buscar la documentacion actual
+
+* Un codigo no era reconocido por comensar con mayuscula
+- Ver si un codigo requiere comensar con minuscula o mayuscula
+
+Documentos eliminados:
+
+- logo.svg
+- App.test.Js
+- setuptest.Js
+
+
+
+Codigo de insert:
+
+INSERT INTO "Usuarios"(
+  id,
+    nombre_uno,
+    nombre_dos,
+    apellido_uno,
+    apellido_dos,
+    cedula,
+    correo_corp,
+    correo_per,
+    area,
+    telefono,
+    "Genero",
+    fecha_nas,
+    "userId")
+
+VALUES (30,'asd', 'as', 'xc', 'asd', 231, 'dsa','da', 'asd', 2563, 'xc',now(),'749bf351-894e-4e77-abca-17666e85347c');
