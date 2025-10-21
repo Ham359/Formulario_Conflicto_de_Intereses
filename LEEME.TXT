@@ -25,23 +25,29 @@ Documentos eliminados:
 - App.test.Js
 - setuptest.Js
 
+Paso a paso para host y subir proyecto a git hub:
+1. Comando: - git init (inicializa git)
+            - git add . (Agrega y actualiza los archivos en el proyecto a git)
+  Regristrar cuenta GitHub:
+            - git config --global user.name "Tu Nombre"
+            - git config --global user.email "tuemail@ejemplo.com"
+            - git commit -m "Cabios realizados " (un comentario de los cambios hechos)
 
+2. Crear el repositorio 
+    En Add.gitignore seleccionar node si el proyecto lo contiene (para evitar que el documento quede mas pesado de lo necesario)
+    En el boton de Code, copiar el codigo http:
 
-Codigo de insert:
+3. Comandos:  git remote add origin https://github.com/tuusuario/react-supabase-proyecto.git
+              git branch -M main
+              git push -u origin main
+              - > Si genera fallas push hay que corregir los archivos no actualizados:
+              - git pull origin main --allow-unrelated-histories
+              - git add DocumentoCorregido
+              - git commit -m "Cabios realizados
+              - git push -u origin main
 
-INSERT INTO "Usuarios"(
-  id,
-    nombre_uno,
-    nombre_dos,
-    apellido_uno,
-    apellido_dos,
-    cedula,
-    correo_corp,
-    correo_per,
-    area,
-    telefono,
-    "Genero",
-    fecha_nas,
-    "userId")
-
-VALUES (30,'asd', 'as', 'xc', 'asd', 231, 'dsa','da', 'asd', 2563, 'xc',now(),'749bf351-894e-4e77-abca-17666e85347c');
+4. proyecto en Vercel: 
+                        Se conecta la cuenta con git hub
+                        Se pega el link del repositorio
+                        El nombre solo puede tener minusculas
+                        Configurar las variables de entorno del .env

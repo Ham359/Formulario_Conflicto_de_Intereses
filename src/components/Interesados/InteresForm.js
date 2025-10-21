@@ -15,6 +15,7 @@ function InteresForm({ pregunta, n_pregunta }) {
   const [cargo, setCargo] = useState("");
   const [otroCargo, setOtroCargo] = useState("");
   const [parentesco, setParentesco] = useState("");
+  const [descripcion, setDescripcion] = useState("");
   const { CrearConflicto_i, adding } = useConflictos_I();
 
   //Funcion para manejar el envio del formulario
@@ -38,7 +39,8 @@ function InteresForm({ pregunta, n_pregunta }) {
       i_cedula,
       empresa: empresa === "Otro" ? otraEmpresa : empresa,
       cargo: cargo === "Otro" ? otroCargo : cargo, n_pregunta,
-      parentesco
+      parentesco,
+      descripcion
     });
     setConflict(false);
     setI_nombre_1("");
@@ -51,6 +53,7 @@ function InteresForm({ pregunta, n_pregunta }) {
     setCargo("");
     setOtroCargo("");
     setParentesco("")
+    setDescripcion("");
   }
 
 
@@ -102,7 +105,6 @@ function InteresForm({ pregunta, n_pregunta }) {
               <option value="Suegro/Suegra">Suegro/Suegra</option>
               <option value="Yerno/Nuera">Yerno/Nuera</option>
               <option value="Cuñado/Cuñada">Cuñado/Cuñada</option>
-              <option value="Otro">Otro</option>
             </select>
 
             <input className="form-control mb-2"
@@ -189,6 +191,15 @@ function InteresForm({ pregunta, n_pregunta }) {
                 required
               />
             )}
+            <label className="fw-light">Es importante que por favor mencione si existe aceptación, aprobación, solicitud, evaluación, recepción de información, supervisión con respecto con la persona mencionada:</label>
+              <textarea className="form-control"
+                rows="3"
+                placeholder="Descripción"
+                value={descripcion}
+                onChange={e => setDescripcion(e.target.value)}
+                required
+              />
+            <br />
           </>
         )}
 

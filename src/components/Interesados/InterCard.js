@@ -1,9 +1,13 @@
 import { useState } from "react";
 import { useConflictos_I } from "../../context/InterContext";
+import { useUsuarios } from "../../context/TaskContext";
+import { supabase } from "../../Supabase/Cliente";
 
 function InterCard({ Conflicto_i }) {
     const { DeleteConflicto_i, updateConflicto_i } = useConflictos_I();
     const [editMode, setEditMode] = useState(false);
+    const { currentUser, Usuarios } = useUsuarios();
+    const isAdmin = Usuarios.find(u => u.userId === currentUser?.id)?.is_admin;
 
     // Estados para edición
     const [conflict, setConflict] = useState(Conflicto_i.conflict);
@@ -25,11 +29,27 @@ function InterCard({ Conflicto_i }) {
         ["Cargo A", "Cargo B", "Cargo C"].includes(Conflicto_i.cargo) ? "" : Conflicto_i.cargo
     );
     const [parentesco, setParentesco] = useState(
-        ["Padre/Madre", "Hijo/Hija", "Hermano/Hermana", "Abuelo/Abuela", "Nieto/Nieta", "Tío/Tía", "Sobrino/Sobrina", "Primo/Prima", "Suegro/Suegra", "Yerno/Nuera", "Cuñado/Cuñada"].includes(Conflicto_i.parentesco) 
+        ["Conyuge o compañer@ sentimental", "Padre/Madre", "Hijo/Hija", "Hermano/Hermana", "Abuelo/Abuela", "Nieto/Nieta", "Tío/Tía", "Sobrino/Sobrina", "Primo/Prima", "Suegro/Suegra", "Yerno/Nuera", "Cuñado/Cuñada"].includes(Conflicto_i.parentesco)
     );
+    const [descripcion, setDescripcion] = useState(Conflicto_i.descripcion);
 
-    const handleDelete = () => {
-        DeleteConflicto_i(Conflicto_i.id);
+    const handleDelete = async () => {
+        if (isAdmin) {
+            DeleteConflicto_i(Conflicto_i.id);
+        } else {
+            // Solicitud de eliminación
+            const usuario = Usuarios.find(u => u.userId === currentUser?.id);
+            await supabase.from("Solicitudes").insert({
+                tipo: "eliminacion",
+                estado: "pendiente",
+                conflicto_id: Conflicto_i.id,
+                userId: currentUser.id,
+                nombre_usuario: usuario?.nombre_uno + " " + usuario?.apellido_uno,
+                cedula_usuario: usuario?.cedula,
+                fecha: new Date().toISOString()
+            });
+            alert("Solicitud de eliminación enviada al administrador.");
+        }
     };
 
     const handleToggleEdit = () => {
@@ -57,24 +77,55 @@ function InterCard({ Conflicto_i }) {
             setParentesco(
                 ["Padre/Madre", "Hijo/Hija", "Hermano/Hermana", "Abuelo/Abuela", "Nieto/Nieta", "Tío/Tía", "Sobrino/Sobrina", "Primo/Prima", "Suegro/Suegra", "Yerno/Nuera", "Cuñado/Cuñada"].includes(Conflicto_i.parentesco)
             )
+            setDescripcion(Conflicto_i.descripcion)
         }
     };
 
     const handleGuardar = async (e) => {
         e.preventDefault();
-        await updateConflicto_i(Conflicto_i.id, {
-            conflict,
-            i_nombre_1,
-            i_nombre_2,
-            i_apellido_1,
-            i_apellido_2,
-            i_cedula,
-            empresa: empresa === "Otro" ? otraEmpresa : empresa,
-            cargo: cargo === "Otro" ? otroCargo : cargo,
-            parentesco,
-            n_pregunta: Conflicto_i.n_pregunta
-        });
-        setEditMode(false);
+        if (isAdmin) {
+            await updateConflicto_i(Conflicto_i.id, {
+                conflict,
+                i_nombre_1,
+                i_nombre_2,
+                i_apellido_1,
+                i_apellido_2,
+                i_cedula,
+                empresa: empresa === "Otro" ? otraEmpresa : empresa,
+                cargo: cargo === "Otro" ? otroCargo : cargo,
+                parentesco,
+                descripcion,
+                n_pregunta: Conflicto_i.n_pregunta
+            });
+            setEditMode(false);
+        } else {
+            // Solicitud de edición
+            const usuario = Usuarios.find(u => u.userId === currentUser?.id);
+            await supabase.from("Solicitudes").insert({
+                tipo: "edicion",
+                estado: "pendiente",
+                conflicto_id: Conflicto_i.id,
+                userId: currentUser.id,
+                nombre_usuario: usuario?.nombre_uno + " " + usuario?.apellido_uno,
+                cedula_usuario: usuario?.cedula,
+                fecha: new Date().toISOString(),
+                datos: JSON.stringify({
+                    conflict,
+                    i_nombre_1,
+                    i_nombre_2,
+                    i_apellido_1,
+                    i_apellido_2,
+                    i_cedula,
+                    empresa: empresa === "Otro" ? otraEmpresa : empresa,
+                    cargo: cargo === "Otro" ? otroCargo : cargo,
+                    parentesco,
+                    descripcion,
+                    n_pregunta: Conflicto_i.n_pregunta
+                })
+            });
+            alert("Solicitud de edición enviada al administrador.");
+            setEditMode(false);
+        }
     };
 
     return (
@@ -207,6 +258,13 @@ function InterCard({ Conflicto_i }) {
                             />
                         )}
                     </div>
+                    <textarea className="form-control"
+                        rows="3"
+                        placeholder="Descripción"
+                        value={descripcion}
+                        onChange={e => setDescripcion(e.target.value)}
+                        required
+                    />
                     <div className="d-flex justify-content-between">
                         <button className='btn btn-success btn-sm' type="submit">Guardar</button>
                         <button className='btn btn-secondary btn-sm ms-2' type="button" onClick={handleToggleEdit}>Cancelar</button>
@@ -220,6 +278,7 @@ function InterCard({ Conflicto_i }) {
                     <p className="card-text"><strong>Cédula:</strong> {Conflicto_i.i_cedula}</p>
                     <p className="card-text"><strong>Empresa:</strong> {Conflicto_i.empresa}</p>
                     <p className="card-text"><strong>Cargo:</strong> {Conflicto_i.cargo}</p>
+                    <p className="card-text"><strong>Descripción:</strong> {Conflicto_i.descripcion}</p>
                     <div className="d-flex gap-2">
                         <button className="btn btn-danger" onClick={handleDelete}>Eliminar</button>
                         <button className="btn btn-warning" onClick={handleToggleEdit}>Editar</button>

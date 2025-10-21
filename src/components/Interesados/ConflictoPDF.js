@@ -27,6 +27,7 @@ export function ConflictoPDF({ registros, preguntas }) {
             <Text><Text style={styles.label}>Cédula:</Text> {conflicto.i_cedula}</Text>
             <Text><Text style={styles.label}>Empresa:</Text> {conflicto.empresa}</Text>
             <Text><Text style={styles.label}>Cargo:</Text> {conflicto.cargo}</Text>
+            <Text><Text style={styles.label}>Descripción:</Text> {conflicto.descripcion}</Text>
           </View>
         ))}
       </Page>

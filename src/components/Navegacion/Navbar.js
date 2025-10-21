@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 import { supabase } from "../../Supabase/Cliente";
-import {Icono}from './icono';
+import { Icono } from './icono';
 
 const Navbar = () => {
   return (
     <nav className="navbar navbar-expand-lg bg-body-tertiary">
       <div className="container-fluid navBar">
-        <Link className="navbar-brand" to="/"><img src="/magnexlog.png" alt="Descripción" className='imgLogo'/></Link>
+        <Link className="navbar-brand" to="/"><img src="/magnexlog.png" alt="Descripción" className='imgLogo' /></Link>
         <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
           <span className="navbar-toggler-icon"></span>
         </button>
@@ -22,11 +22,11 @@ const Navbar = () => {
               <Link className="nav-link active" aria-current="page" to="/final">PDF</Link>
             </li>
           </ul>
-                      <li className="nav-item ms-auto">
-              <a className="nav-link" href="#!" onClick={async () => await supabase.auth.signOut()}>
-                <Icono />Salir
-              </a>
-            </li>
+          <li className="nav-item ms-auto">
+            <a className="nav-link" href="#!" onClick={async () => await supabase.auth.signOut()}>
+              <Icono />Salir
+            </a>
+          </li>
         </div>
       </div>
     </nav>

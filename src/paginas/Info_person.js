@@ -24,7 +24,7 @@ function Info_person() {
         return <div>Cargando...</div>;
     }
     return (
-        <div className="col-md-6 offset-md-3" style={{ marginTop: '5%', marginBottom: '5%'}}>
+        <div className="col-md-6 offset-md-3" style={{ marginTop: '5%', marginBottom: '5%' }}>
             {isAdmin && (
                 <>
                     <RegistroReal />

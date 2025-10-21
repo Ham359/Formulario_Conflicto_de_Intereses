@@ -13,6 +13,7 @@ import Interes from "./paginas/Interes";
 import Final from "./paginas/Final";
 import { TareaContextProvider } from './context/TareaContext'
 import AdminPage from "./paginas/AdminPage"
+import Solicitudes from "./paginas/Solicitudes";
 
 function App() {
 
@@ -36,6 +37,7 @@ function App() {
                                 <Route path="/interes" element={<Interes />} />
                                 <Route path="/final" element={<Final />} />
                                 <Route path="/admin" element={<AdminPage />} />
+                                <Route path="/solicitudes" element={<Solicitudes />} />
                                 <Route path="*" element={<NotFound />} />
                             </Routes>
                         </div>

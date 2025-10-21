@@ -41,6 +41,7 @@ export const InterContextProvider = ({ children }) => {
         empresa,
         cargo,
         parentesco,
+        descripcion,
         n_pregunta }) => {
         setAdding(true);
         try {
@@ -60,6 +61,7 @@ export const InterContextProvider = ({ children }) => {
                     empresa,
                     cargo,
                     parentesco,
+                    descripcion,
                     n_pregunta,
                     userId: user.id
                 })
@@ -108,14 +110,22 @@ export const InterContextProvider = ({ children }) => {
             .select(); // <-- Esto retorna el registro actualizado
 
         if (error) throw error;
-        setConflictos_I(Conflictos_I.map(conflicto_i => conflicto_i.id == id ? { ...conflicto_i, ...data[0] } : conflicto_i));
+        setConflictos_I(Conflictos_I.map(conflicto_i => conflicto_i.id == id ?
+            { ...conflicto_i, ...data[0] } : conflicto_i));
     }
 
 
 
     // lo que quiero compartir con value y todas las funciones que se pueden ejecutar
     return (<InterContext.Provider
-        value={{ Conflictos_I, getConflictos_I, CrearConflicto_i, adding, loading, DeleteConflicto_i, updateConflicto_i }}>
+        value={{
+            Conflictos_I,
+            getConflictos_I,
+            CrearConflicto_i,
+            adding, loading,
+            DeleteConflicto_i,
+            updateConflicto_i
+        }}>
         {children}
     </InterContext.Provider>)
 }

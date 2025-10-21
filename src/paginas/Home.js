@@ -22,7 +22,7 @@ function Home() {
 
     return (
 
-        <div className="col-md-6 offset-md-3" style={{ textAlign: 'center', marginTop: '50%' }}>
+        <div className="col-md-6 offset-md-3" style={{ textAlign: 'center', marginTop: '5%' }}>
             <h1 className="text-center mb-4" >Bienvenido a la Página Principal</h1>
         </div>
     );

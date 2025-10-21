@@ -5,12 +5,10 @@ import InteresForm from "../components/Interesados/InteresForm";
 import InteresLista from "../components/Interesados/InteresLista";
 
 export const preguntas = [
-    "¿Tiene parentesco de consanguinidad hasta cuarto grado con algún empleado, proveedor, cliente o contratista de la empresa? (Ejemplos: padres, hijos, abuelos, nietos, hermanos, Bisabuelos, Bisnietos, tios, sobrinos, primos hermanos)",
-    "¿¿Tiene parentesco por afinidad hasta segundo grado con algún empleado, proveedor, cliente o contratista de la empresa? (Ejemplos: Suegros, yernos, nueras, cuñados, abuelos del conyuge, nietos del conyuge)",
-    "¿Tiene parentesco por adopción o civil (primer grado) con algún empleado, proveedor, cliente o contratista de la empresa?",
-    "¿Es cónyuge o compañero(a) permanente de algún empleado, proveedor, cliente o contratista de la empresa?",
-    "¿Tiene familiares directos o colaboradores hasta los grados de parentesco mencionados que puedan influir o verse afectados por decisiones en la empresa?",
-    "¿Existen relaciones familiares que podrían afectar su imparcialidad en la toma de decisiones respecto a procesos, contratos o supervisión?"
+    "¿Tiene parentesco de consanguinidad hasta cuarto grado con algún empleado, proveedor, cliente, contratista, competidor de la empresa? (Ejemplos: padres, hijos, abuelos, nietos, hermanos, Bisabuelos, Bisnietos, tios, sobrinos, primos hermanos)",
+    "¿¿Tiene parentesco por afinidad hasta segundo grado con algún empleado, proveedor, cliente, contratista, competidor de la empresa? (Ejemplos: Suegros, yernos, nueras, cuñados, abuelos del conyuge, nietos del conyuge)",
+    "¿Tiene parentesco por adopción o civil (primer grado) con algún empleado, proveedor, cliente, contratista, competidor de la empresa? (Ejemplos: padres adoptantes, hijos adoptivos, tanto propios como del cónyuge)?",
+    "¿Es cónyuge o compañero(a) permanente de algún empleado, proveedor, cliente, contratista, competidor de la empresa? (Ejemplos: )",
 ];
 
 function Interes() {
@@ -24,7 +22,7 @@ function Interes() {
                 navigate('/login');
             } else {
                 navigate('/interes');
-            }
+            } 
         });
     }, []);
 
@@ -83,9 +81,10 @@ function Interes() {
                             <header>
                                 <h2 className="text-center mb-4">CONFLICTO DE INTERES</h2>
 
-                                <h2>Preguntas:</h2>
+                                <h2> Pregunta N° {indicePregunta + 1}:</h2>
                                 <div>
-                                    <p>{preguntaActual} Numero {indicePregunta + 1}</p>
+
+                                    <p>{preguntaActual}</p>
 
                                     <InteresForm key={indicePregunta} pregunta={preguntaActual} n_pregunta={indicePregunta + 1} />
                                     <div className="d-flex justify-content-between mt-2">
